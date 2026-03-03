@@ -1,0 +1,120 @@
+{
+  "impact_kpis": [
+    {
+      "id": "noshow",
+      "label": "Réduction des no-shows",
+      "value": -25,
+      "unit": "%",
+      "direction": "down",
+      "color": "accent",
+      "icon": "FaCalendarTimes",
+      "description": "Les rappels automatiques et la confirmation en ligne réduisent drastiquement les absences"
+    },
+    {
+      "id": "utilisation",
+      "label": "Utilisation des créneaux",
+      "value": 30,
+      "unit": "%",
+      "direction": "up",
+      "color": "secondary",
+      "icon": "FaClock",
+      "description": "Le moteur de planification optimise l'allocation des créneaux disponibles"
+    },
+    {
+      "id": "errors",
+      "label": "Erreurs de planification",
+      "value": -40,
+      "unit": "%",
+      "direction": "down",
+      "color": "accent",
+      "icon": "FaExclamationTriangle",
+      "description": "Le verrouillage atomique des ressources rend les doubles réservations impossibles"
+    },
+    {
+      "id": "satisfaction",
+      "label": "Satisfaction client",
+      "value": 60,
+      "unit": "%",
+      "direction": "up",
+      "color": "secondary",
+      "icon": "FaStar",
+      "description": "Transparence, autonomie et communication proactive transforment l'expérience client"
+    }
+  ],
+  "market_stats": [
+    {
+      "id": "vehicles",
+      "value": "4M+",
+      "label": "Véhicules immatriculés au Maroc (2024)",
+      "icon": "FaCar"
+    },
+    {
+      "id": "growth",
+      "value": "~12%",
+      "label": "Croissance annuelle du secteur réparation auto",
+      "icon": "FaChartLine"
+    },
+    {
+      "id": "digital",
+      "value": "< 5%",
+      "label": "Garages utilisant un système de réservation digital",
+      "icon": "FaMobile"
+    },
+    {
+      "id": "market",
+      "value": "€2.1Mds",
+      "label": "Taille du marché maintenance auto (MENA)",
+      "icon": "FaMoneyBill"
+    }
+  ],
+  "technical_metrics": [
+    { "label": "Endpoints API REST", "value": "15", "icon": "FaCode" },
+    { "label": "Couches IA intégrées", "value": "5", "icon": "FaBrain" },
+    { "label": "Phases de développement", "value": "6", "icon": "FaProjectDiagram" },
+    { "label": "Durée totale du projet", "value": "8 sem.", "icon": "FaCalendar" },
+    { "label": "Tables AL personnalisées", "value": "8+", "icon": "FaDatabase" },
+    { "label": "Statuts de cycle de vie RDV", "value": "6", "icon": "FaArrowRight" }
+  ],
+  "comparison_before_after": [
+    {
+      "dimension": "Prise de RDV",
+      "before": "Appel téléphonique uniquement, heures d'ouverture",
+      "after": "En ligne 24h/24, mobile, confirmation instantanée"
+    },
+    {
+      "dimension": "Gestion des conflits",
+      "before": "Double réservation fréquente, détectée trop tard",
+      "after": "Verrouillage atomique BC — impossible techniquement"
+    },
+    {
+      "dimension": "Visibilité réparations",
+      "before": "Zéro — le client doit appeler pour savoir",
+      "after": "Suivi temps réel sur portail + notifications push"
+    },
+    {
+      "dimension": "Planification ressources",
+      "before": "Manuel, intuition, carnet papier ou Excel",
+      "after": "Moteur multi-contraintes : mécanicien + machine + créneau"
+    },
+    {
+      "dimension": "Données décisionnelles",
+      "before": "Inexistantes — décisions au feeling",
+      "after": "Dashboard BC temps réel + prévision IA 2 semaines"
+    },
+    {
+      "dimension": "Productivité",
+      "before": "Temps perdu sur appels, corrections, re-planification",
+      "after": "Automatisation complète, mécaniciens focalisés"
+    },
+    {
+      "dimension": "Expérience client",
+      "before": "Frustration, attente, manque de communication",
+      "after": "Autonomie, transparence, notifications proactives"
+    },
+    {
+      "dimension": "Scalabilité",
+      "before": "Chaque nouveau garage = recommencer de zéro",
+      "after": "Extension BC déployable en 1 jour sur tout BC existant"
+    }
+  ]
+}

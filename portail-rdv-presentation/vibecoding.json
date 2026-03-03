@@ -1,0 +1,109 @@
+{
+  "project": {
+    "name": "Portail Clients RDV — Soutenance PFE",
+    "version": "1.0.0",
+    "language": "fr",
+    "type": "presentation",
+    "output_format": ["pptx", "html", "pdf"],
+    "slide_count": 13,
+    "aspect_ratio": "16:9",
+    "dimensions": { "width": 1920, "height": 1080 }
+  },
+
+  "identity": {
+    "company": "bs-link.ma × clik-decision.com",
+    "project_name": "Portail Clients RDV",
+    "subtitle": "Smart Appointment & Repair Tracking System",
+    "erp": "Microsoft Business Central",
+    "city": "Casablanca, Maroc",
+    "year": "2025",
+    "type": "PFE Internship Project"
+  },
+
+  "design_system": {
+    "colors": {
+      "primary": "#0D2137",
+      "secondary": "#1A9E7C",
+      "accent": "#C8972B",
+      "light": "#F0F4F8",
+      "white": "#FFFFFF",
+      "text_muted": "#94A3B8",
+      "card_bg": "#132840",
+      "card_border": "#1A9E7C"
+    },
+    "typography": {
+      "heading_font": "Trebuchet MS",
+      "body_font": "Calibri",
+      "sizes": {
+        "slide_title": "44pt",
+        "section_label": "11pt",
+        "body": "16pt",
+        "caption": "12pt",
+        "stat_large": "72pt"
+      }
+    },
+    "layout_style": "dark-primary",
+    "card_radius": 8,
+    "shadow": true,
+    "animations": true
+  },
+
+  "animation_library": {
+    "name": "p5.js",
+    "version": "1.9.0",
+    "cdn": "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js",
+    "effects": [
+      "particle-network",
+      "data-flow",
+      "pulse-rings",
+      "typing-effect",
+      "counter-animation",
+      "flow-diagram"
+    ]
+  },
+
+  "rules": [
+    "rules/design.rules.md",
+    "rules/content.rules.md",
+    "rules/technical.rules.md"
+  ],
+
+  "skills": [
+    "skills/slide-builder.skill.md",
+    "skills/animation.skill.md",
+    "skills/storytelling.skill.md"
+  ],
+
+  "data_sources": {
+    "actors": "data/acteurs.json",
+    "slides": "data/slides-content.json",
+    "kpis": "data/kpis.json",
+    "flux": "data/flux.json",
+    "tech": "data/tech-stack.json"
+  },
+
+  "phases": [
+    { "id": "phase-01", "slide": 1, "type": "cover", "prompt": "prompts/phase-01-intro.md" },
+    { "id": "phase-02", "slide": 2, "type": "context", "prompt": "prompts/phase-02-metier.md" },
+    { "id": "phase-03", "slide": "3-4", "type": "problem-narrative", "prompt": "prompts/phase-03-avant.md" },
+    { "id": "phase-04", "slide": 5, "type": "problem-grid", "prompt": "prompts/phase-03-avant.md" },
+    { "id": "phase-05", "slide": 6, "type": "statement", "prompt": "prompts/phase-04-problematique.md" },
+    { "id": "phase-06", "slide": 7, "type": "objectives", "prompt": "prompts/phase-05-objectifs.md" },
+    { "id": "phase-07", "slide": "8-9", "type": "solution", "prompt": "prompts/phase-06-solution.md" },
+    { "id": "phase-08", "slide": 10, "type": "comparison", "prompt": "prompts/phase-07-comparaison.md" },
+    { "id": "phase-09", "slide": 11, "type": "flow-diagram", "prompt": "prompts/phase-08-flux.md" },
+    { "id": "phase-10", "slide": 12, "type": "value", "prompt": "prompts/phase-09-valeur.md" },
+    { "id": "phase-11", "slide": 13, "type": "tech", "prompt": "prompts/phase-10-technique.md" },
+    { "id": "phase-12", "slide": 14, "type": "conclusion", "prompt": "prompts/phase-11-conclusion.md" }
+  ],
+
+  "global_instructions": {
+    "language": "Français uniquement. Aucun mot anglais sauf termes techniques (API, ERP, ML, OAuth)",
+    "tone": "Professionnel, académique, convaincant. Style startup tech.",
+    "no_text_overflow": true,
+    "max_bullets_per_slide": 5,
+    "always_include_visual": true,
+    "mobile_responsive": true,
+    "footer_text": "bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc"
+  }
+}

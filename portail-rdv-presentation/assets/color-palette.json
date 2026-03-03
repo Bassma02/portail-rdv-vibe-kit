@@ -1,0 +1,26 @@
+{
+  "palette": {
+    "primary": "#0D2137",
+    "secondary": "#1A9E7C",
+    "accent": "#C8972B",
+    "card_bg": "#132840",
+    "light": "#F0F4F8",
+    "white": "#FFFFFF",
+    "muted": "#94A3B8",
+    "danger": "#E53E3E",
+    "success": "#38A169",
+    "warning": "#D69E2E"
+  },
+  "gradients": {
+    "cover_bg": "linear-gradient(135deg, #0D2137 0%, #132840 60%, #0D2137 100%)",
+    "card_hover": "linear-gradient(135deg, #132840 0%, #1A4060 100%)",
+    "before_col": "linear-gradient(180deg, #5C1A1A 0%, #2D0A0A 100%)",
+    "after_col": "linear-gradient(180deg, #0D4A2E 0%, #062918 100%)"
+  },
+  "p5_colors": {
+    "particle_main": [26, 158, 124],
+    "particle_accent": [200, 151, 43],
+    "background_alpha": [13, 33, 55],
+    "connection_opacity_max": 100
+  }
+}

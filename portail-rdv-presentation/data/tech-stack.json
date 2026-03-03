@@ -1,0 +1,171 @@
+{
+  "erp_components": [
+    {
+      "id": "al-extension",
+      "name": "Extension AL",
+      "category": "ERP Core",
+      "icon": "FaCode",
+      "color": "#1A9E7C",
+      "description": "Extension native développée en langage AL (Application Language) sur Business Central. Aucune modification du code source BC — approche extension pure.",
+      "details": [
+        "8+ tables personnalisées",
+        "Codeunits métier",
+        "API Pages exposées",
+        "Pages et Listes BC natives",
+        "Événements et abonnements"
+      ],
+      "code_example": "codeunit 50100 \"RDV Scheduling Engine\" { trigger OnRun() begin // Multi-resource constraint check end; }"
+    },
+    {
+      "id": "custom-tables",
+      "name": "Tables Personnalisées",
+      "category": "Data Model",
+      "icon": "FaTable",
+      "color": "#C8972B",
+      "description": "Modèle de données complet pour gérer les RDV, ressources, disponibilités et historiques.",
+      "details": [
+        "RDV Header (en-tête rendez-vous)",
+        "RDV Line (prestations)",
+        "Resource Calendar (disponibilités)",
+        "Appointment Status Log (historique statuts)",
+        "AI Prediction Data (données IA)",
+        "Client Portal Session (sessions web)"
+      ]
+    },
+    {
+      "id": "codeunits",
+      "name": "Codeunits Métier",
+      "category": "Business Logic",
+      "icon": "FaCogs",
+      "color": "#1A9E7C",
+      "description": "Unités de code encapsulant la logique métier critique.",
+      "details": [
+        "Scheduling Engine — moteur principal",
+        "Conflict Resolver — gestion des conflits",
+        "Appointment Lifecycle Mgr — gestion des statuts",
+        "Notification Dispatcher — envoi des alertes",
+        "AI Data Feeder — alimentation des modèles ML"
+      ]
+    },
+    {
+      "id": "api-pages",
+      "name": "API Pages",
+      "category": "Integration",
+      "icon": "FaPlug",
+      "color": "#C8972B",
+      "description": "15 endpoints REST exposés par BC via les API Pages AL. Sécurisés OAuth 2.0, versionnés et documentés Postman.",
+      "endpoints": [
+        "GET /api/available-slots — Créneaux disponibles",
+        "POST /api/appointments — Créer un RDV",
+        "PATCH /api/appointments/{id}/status — Changer statut",
+        "GET /api/appointments/{id}/status — Statut temps réel",
+        "GET /api/resources/availability — Disponibilité ressources",
+        "GET /api/appointments/history — Historique client",
+        "POST /api/appointments/{id}/cancel — Annuler",
+        "GET /api/dashboard/kpis — KPIs manager",
+        "GET /api/ai/slot-recommendations — Recommandations IA",
+        "GET /api/ai/demand-forecast — Prévision demande",
+        "... (15 total)"
+      ]
+    },
+    {
+      "id": "role-center",
+      "name": "Role Center Manager",
+      "category": "UI/UX BC",
+      "icon": "FaTachometerAlt",
+      "color": "#1A9E7C",
+      "description": "Tableau de bord intégré dans Business Central dédié au manager du garage.",
+      "kpis_displayed": [
+        "Taux d'occupation de l'atelier (temps réel)",
+        "Nombre de RDV confirmés / en cours / terminés",
+        "No-shows et annulations du jour",
+        "Alertes retards (IA anomaly detection)",
+        "Prévision de charge sur 2 semaines",
+        "Performance par mécanicien",
+        "Utilisation des machines/postes"
+      ]
+    },
+    {
+      "id": "azure-ml",
+      "name": "Azure ML",
+      "category": "Intelligence Artificielle",
+      "icon": "FaBrain",
+      "color": "#C8972B",
+      "description": "5 modèles IA déployés sur Azure Machine Learning, consommés via API REST depuis les Codeunits BC.",
+      "models": [
+        "Collaborative Filtering — recommandation créneaux",
+        "Regression ML — estimation durée réparation",
+        "NLP Pipeline — traitement langage naturel",
+        "Time Series Forecasting — prévision demande",
+        "Anomaly Detector — détection retards"
+      ]
+    }
+  ],
+  "frontend_stack": {
+    "framework": "Next.js 14",
+    "ui_library": "React 18",
+    "styling": "Tailwind CSS",
+    "mobile": "Responsive + PWA ready",
+    "features": [
+      "Booking flow en 3 étapes",
+      "Interface NLP chatbot",
+      "Suivi réparation temps réel",
+      "Centre de notifications",
+      "Mobile-first design"
+    ]
+  },
+  "integration_stack": {
+    "protocol": "REST/OData",
+    "auth": "OAuth 2.0 (Azure AD)",
+    "endpoints": 15,
+    "versioning": true,
+    "documentation": "Postman Collection"
+  },
+  "roadmap": {
+    "total_weeks": 8,
+    "phases": [
+      {
+        "id": "P0",
+        "weeks": "1-2",
+        "title": "Modèle de Données",
+        "tasks": ["Tables AL", "Pages de configuration", "Données de test"]
+      },
+      {
+        "id": "P1",
+        "weeks": "2-4",
+        "title": "Moteur de Planification",
+        "tasks": ["Algorithme multi-contraintes", "Cas limites", "Tests unitaires"]
+      },
+      {
+        "id": "P2",
+        "weeks": "3-5",
+        "title": "Gestion du Cycle de Vie",
+        "tasks": ["Flux de statuts", "Pages BC", "Déclencheurs automatiques"]
+      },
+      {
+        "id": "P3",
+        "weeks": "4-5",
+        "title": "Couche API",
+        "tasks": ["15 endpoints", "Authentification OAuth", "Documentation Postman"]
+      },
+      {
+        "id": "P4",
+        "weeks": "5-6",
+        "title": "Intégration IA",
+        "tasks": ["5 couches IA", "Azure ML", "NLP Booking"]
+      },
+      {
+        "id": "P5",
+        "weeks": "6-7",
+        "title": "Dashboards & Portail",
+        "tasks": ["Role Center BC", "Portail client Next.js", "Business Intelligence"]
+      },
+      {
+        "id": "P6",
+        "weeks": "7-8",
+        "title": "Tests & Démo",
+        "tasks": ["Tests de charge", "Cas limites", "Préparation soutenance"]
+      }
+    ]
+  }
+}

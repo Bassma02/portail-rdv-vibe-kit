@@ -1,0 +1,185 @@
+{
+  "global_flow": {
+    "title": "Flux Global — Du Client au Dashboard",
+    "description": "Ce flux décrit le parcours complet d'une réservation, de la demande client jusqu'à l'alimentation du dashboard manager.",
+    "steps": [
+      {
+        "id": 1,
+        "actor": "CLIENT",
+        "action": "Accède au portail depuis mobile ou web",
+        "layer": "Frontend",
+        "icon": "FaUser",
+        "color": "#C8972B",
+        "details": [
+          "Saisit le type de service souhaité",
+          "Sélectionne ses préférences (mécanicien, horaire)",
+          "L'IA recommande les meilleurs créneaux selon son historique"
+        ],
+        "technical": "Next.js / React — Responsive mobile-first"
+      },
+      {
+        "id": 2,
+        "actor": "PORTAIL",
+        "action": "Envoie la requête via API REST",
+        "layer": "Frontend → API",
+        "icon": "FaGlobe",
+        "color": "#1A9E7C",
+        "details": [
+          "Authentification OAuth 2.0",
+          "Appel GET /api/available-slots avec paramètres",
+          "Réception des créneaux disponibles calculés en temps réel"
+        ],
+        "technical": "API REST — OAuth 2.0 — Rate limited"
+      },
+      {
+        "id": 3,
+        "actor": "API LAYER",
+        "action": "Route vers Business Central",
+        "layer": "API",
+        "icon": "FaExchangeAlt",
+        "color": "#C8972B",
+        "details": [
+          "15 endpoints documentés (Postman)",
+          "Validation des tokens JWT",
+          "Transformation et routage des requêtes vers BC OData"
+        ],
+        "technical": "BC API Pages — OData/REST — 15 endpoints"
+      },
+      {
+        "id": 4,
+        "actor": "BUSINESS CENTRAL",
+        "action": "Calcul de disponibilité multi-ressources",
+        "layer": "ERP Core",
+        "icon": "FaDatabase",
+        "color": "#1A9E7C",
+        "details": [
+          "Vérification mécanicien disponible (calendrier ressources)",
+          "Vérification machine/poste de travail libre",
+          "Vérification créneau horaire non conflictuel",
+          "Toutes les contraintes DOIVENT être satisfaites simultanément"
+        ],
+        "technical": "AL Extension — Scheduling Engine Codeunit — Resource Calendar"
+      },
+      {
+        "id": 5,
+        "actor": "MOTEUR DE PLANIFICATION",
+        "action": "Verrouillage atomique et confirmation",
+        "layer": "BC Core",
+        "icon": "FaLock",
+        "color": "#C8972B",
+        "details": [
+          "Lock pessimiste sur les ressources sélectionnées",
+          "Création du RDV en statut 'Brouillon'",
+          "Si conflit détecté : rejet immédiat + proposition alternative",
+          "Si validé : statut → 'Confirmé' + notification client"
+        ],
+        "technical": "Atomic Locking — BC Transaction — Conflict Resolution Algorithm"
+      },
+      {
+        "id": 6,
+        "actor": "RÉSERVATION",
+        "action": "Cycle de vie du rendez-vous",
+        "layer": "BC Core + Portal",
+        "icon": "FaCalendarCheck",
+        "color": "#1A9E7C",
+        "details": [
+          "Statuts : Brouillon → Confirmé → En cours → Terminé → Facturé",
+          "Chaque changement de statut → trigger BC",
+          "Notification push client automatique",
+          "Mécanicien notifié sur son interface BC"
+        ],
+        "technical": "Appointment Lifecycle Management — BC Triggers — Push Notifications"
+      },
+      {
+        "id": 7,
+        "actor": "SUIVI",
+        "action": "Alimentation des modules IA",
+        "layer": "IA Layer",
+        "icon": "FaBrain",
+        "color": "#C8972B",
+        "details": [
+          "Chaque RDV terminé alimente le dataset IA",
+          "Durée réelle vs durée estimée → amélioration du modèle ML",
+          "Détection d'anomalie si retard > 20%",
+          "Notification proactive au client avant qu'il appelle"
+        ],
+        "technical": "Azure ML — Time Series — Anomaly Detection — NLP"
+      },
+      {
+        "id": 8,
+        "actor": "DASHBOARD",
+        "action": "Visibilité temps réel pour le manager",
+        "layer": "BC Role Center",
+        "icon": "FaChartBar",
+        "color": "#1A9E7C",
+        "details": [
+          "Taux d'occupation de l'atelier en temps réel",
+          "No-shows, annulations, durées moyennes",
+          "Prévision de la demande sur 2 semaines (IA)",
+          "Performance par mécanicien et par machine"
+        ],
+        "technical": "BC Role Center — Power BI Integration — Real-time KPIs"
+      }
+    ],
+    "key_principles": [
+      {
+        "title": "BC = Source Unique de Vérité",
+        "description": "Le portail n'a aucune base de données propre. Chaque lecture et écriture passe par l'API BC."
+      },
+      {
+        "title": "Verrouillage Atomique",
+        "description": "Il est physiquement impossible de réserver la même ressource deux fois au même créneau."
+      },
+      {
+        "title": "IA Continue",
+        "description": "Chaque RDV terminé améliore les modèles. Le système devient plus intelligent avec le temps."
+      },
+      {
+        "title": "Temps Réel",
+        "description": "Les disponibilités sont calculées à l'instant T, pas pré-calculées. Zero stale data."
+      }
+    ]
+  },
+  "ai_layers": [
+    {
+      "id": 1,
+      "name": "Recommandation de Créneaux",
+      "icon": "FaStar",
+      "impact": "Réduit les no-shows",
+      "description": "Apprend les préférences du client (horaires, mécanicien, type de service) et propose les créneaux les plus pertinents en premier.",
+      "technical": "Collaborative Filtering + User History — Azure ML"
+    },
+    {
+      "id": 2,
+      "name": "Estimation de Durée Dynamique",
+      "icon": "FaClock",
+      "impact": "Réduit les dépassements",
+      "description": "Prédit la durée réelle d'une réparation selon le modèle de véhicule, le mécanicien assigné, et l'historique de services similaires.",
+      "technical": "Regression Model — Historical Data — Azure ML Studio"
+    },
+    {
+      "id": 3,
+      "name": "Réservation en Langage Naturel",
+      "icon": "FaCommentDots",
+      "impact": "Élargit l'accessibilité",
+      "description": "Le client écrit en arabe, français ou darija : 'vidange mardi matin'. L'IA extrait les paramètres et appelle l'API de réservation.",
+      "technical": "NLP — Intent Recognition — Named Entity Extraction — Azure Cognitive Services"
+    },
+    {
+      "id": 4,
+      "name": "Prévision de la Demande",
+      "icon": "FaChartLine",
+      "impact": "Optimise les effectifs",
+      "description": "Modèle de séries temporelles qui prédit le volume de RDV sur les 2 prochaines semaines. Le manager ajuste les shifts en amont.",
+      "technical": "Time Series Forecasting — ARIMA / Prophet — Azure ML"
+    },
+    {
+      "id": 5,
+      "name": "Détection d'Anomalies",
+      "icon": "FaExclamationCircle",
+      "impact": "Communication proactive",
+      "description": "Déclenche une alerte si une réparation dépasse de 20%+ la durée estimée. Notifie automatiquement le client avant qu'il appelle.",
+      "technical": "Anomaly Detection — Real-time Monitoring — Azure Anomaly Detector"
+    }
+  ]
+}

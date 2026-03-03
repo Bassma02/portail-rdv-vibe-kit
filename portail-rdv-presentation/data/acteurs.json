@@ -1,0 +1,137 @@
+{
+  "actors": [
+    {
+      "id": "client",
+      "name": "Le Client",
+      "icon": "FaUser",
+      "color": "#C8972B",
+      "role": "Demandeur de service",
+      "pain_points": [
+        "Doit appeler pendant les heures d'ouverture uniquement",
+        "Ne sait pas si son mécanicien préféré est disponible",
+        "Aucune visibilité sur l'avancement de sa réparation",
+        "Doit rappeler pour avoir des nouvelles",
+        "Peut arriver et trouver son RDV mal planifié"
+      ],
+      "after_solution": [
+        "Réserve en ligne 24h/24, 7j/7 depuis son mobile",
+        "Choisit son mécanicien préféré parmi les disponibles",
+        "Suit l'avancement en temps réel via le portail",
+        "Reçoit des notifications push à chaque étape",
+        "Peut annuler ou reporter facilement"
+      ],
+      "persona": {
+        "name": "M. Alami",
+        "age": 38,
+        "vehicle": "Dacia Logan 2019",
+        "behavior": "Professionnel occupé, veut de la transparence et de l'efficacité"
+      }
+    },
+    {
+      "id": "receptionniste",
+      "name": "La Réceptionniste",
+      "icon": "FaHeadset",
+      "color": "#1A9E7C",
+      "role": "Coordinatrice des RDV",
+      "pain_points": [
+        "Gère les RDV sur carnet papier ou Excel",
+        "Doit vérifier manuellement chaque disponibilité",
+        "Risque de double réservation à chaque appel",
+        "Interrompue constamment par les appels téléphoniques",
+        "Aucun outil pour prévenir les conflits de planning"
+      ],
+      "after_solution": [
+        "Le portail gère automatiquement les réservations entrantes",
+        "Validation des conflits faite par le système",
+        "Se concentre sur l'accueil et la relation client",
+        "Interface BC simple pour les cas exceptionnels",
+        "Alertes automatiques sur les situations anormales"
+      ],
+      "persona": {
+        "name": "Fatima",
+        "experience": "5 ans dans le garage",
+        "behavior": "Organisée mais débordée par le volume d'appels"
+      }
+    },
+    {
+      "id": "mecanicien",
+      "name": "Le Mécanicien",
+      "icon": "FaWrench",
+      "color": "#1A9E7C",
+      "role": "Exécutant des réparations",
+      "pain_points": [
+        "Ne connaît pas sa charge de travail à l'avance",
+        "Parfois deux RDV au même moment sans le savoir",
+        "Pas d'information sur le type de véhicule avant l'arrivée",
+        "Interruptions fréquentes pour clarifier le planning",
+        "Aucune traçabilité de son historique d'interventions"
+      ],
+      "after_solution": [
+        "Voit sa charge de travail sur 2 semaines via BC",
+        "Zéro double réservation garantie par le moteur",
+        "Fiche véhicule disponible avant l'arrivée du client",
+        "Mise à jour du statut de réparation en 1 clic",
+        "Historique complet consultable dans BC"
+      ],
+      "persona": {
+        "name": "Hassan",
+        "specialty": "Mécanique générale + électronique",
+        "experience": "8 ans",
+        "behavior": "Professionnel compétent, frustré par la désorganisation"
+      }
+    },
+    {
+      "id": "manager",
+      "name": "Le Manager",
+      "icon": "FaChartLine",
+      "color": "#C8972B",
+      "role": "Responsable opérationnel",
+      "pain_points": [
+        "Aucune visibilité sur le taux d'occupation de l'atelier",
+        "Décisions basées sur l'intuition, pas sur les données",
+        "Ne sait pas combien de RDV ont été perdus/annulés",
+        "Impossible d'anticiper les besoins en ressources",
+        "Pas d'indicateurs sur la performance des mécaniciens"
+      ],
+      "after_solution": [
+        "Role Center BC avec KPIs en temps réel",
+        "Taux d'occupation, no-shows, durées moyennes, alertes",
+        "Prévision de la demande sur 2 semaines (IA)",
+        "Rapports de performance par mécanicien/machine",
+        "Alertes automatiques sur les retards ou anomalies"
+      ],
+      "persona": {
+        "name": "M. Benali",
+        "role": "Directeur du garage",
+        "concern": "Rentabilité et satisfaction client",
+        "behavior": "Veut des chiffres, pas des estimations"
+      }
+    }
+  ],
+  "system_actors": [
+    {
+      "id": "bc-core",
+      "name": "Business Central",
+      "type": "ERP",
+      "role": "Source unique de vérité. Héberge toutes les données, le moteur de planification, les statuts, les historiques."
+    },
+    {
+      "id": "api-layer",
+      "name": "API REST",
+      "type": "Integration Layer",
+      "role": "15 endpoints OAuth 2.0. Pont entre le portail client et Business Central."
+    },
+    {
+      "id": "ai-engine",
+      "name": "Moteur IA",
+      "type": "Azure ML",
+      "role": "5 couches IA : recommandation de créneaux, estimation de durée, NLP, prévision de demande, détection d'anomalies."
+    },
+    {
+      "id": "portal",
+      "name": "Portail Client",
+      "type": "Frontend",
+      "role": "Application Next.js/React. Mobile-first. Réservation, suivi, notifications."
+    }
+  ]
+}

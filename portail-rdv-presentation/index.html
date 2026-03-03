@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Clients RDV — Soutenance PFE</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- p5.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        /* Scaling for responsiveness */
+        body {
+            background-color: #050d18;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        #presentation-container {
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            transform-origin: center center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="presentation-container">
+        <!-- Background Canvas for animations -->
+        <div id="bg-animation"></div>
+
+        <!-- Slide 1: Cover -->
+        <div id="slide-1" class="slide active" data-type="cover" data-animation="particleNetwork">
+            <div class="accent-bar" style="top: 30%; height: 40%;"></div>
+            <div class="decorative-circle"
+                style="top: -100px; right: -100px; width: 400px; height: 400px; background: var(--secondary); opacity: 0.1;">
+            </div>
+
+            <div class="branding-top-right">bs-link.ma × clik-decision.com</div>
+
+            <div class="cover-content">
+                <div class="section-label">PFE · SOUTENANCE 2025</div>
+                <h1 class="slide-title" style="font-size: 72pt;">PORTAIL CLIENTS RDV</h1>
+                <div class="slide-subtitle">Digitalisation et planification intelligente d’un atelier automobile intégré
+                    à Microsoft Business Central</div>
+
+                <div class="badge-container">
+                    <div class="badge badge-outline">🗄 Microsoft Business Central</div>
+                    <div class="badge badge-filled">🤖 IA Powered</div>
+                    <div class="badge badge-accent">📱 Mobile First</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                PFE Internship Project · Casablanca, Maroc · 2025
+            </div>
+        </div>
+
+        <!-- Slide 2: Context & Complexity -->
+        <div id="slide-2" class="slide" data-type="cadrage">
+            <div class="section-label">CONTEXTE MÉTIER</div>
+            <h1 class="slide-title">Contexte métier et complexité opérationnelle</h1>
+
+            <div class="cadrage-container">
+                <!-- Block 1: Environnement métier -->
+                <div class="cadrage-block">
+                    <div class="cadrage-header">
+                        <i class="fas fa-industry"></i>
+                        <span class="cadrage-block-title">Environnement métier</span>
+                    </div>
+                    <ul class="cadrage-list">
+                        <li class="cadrage-item"><i class="fas fa-check"></i> Garage automobile après-vente</li>
+                        <li class="cadrage-item"><i class="fas fa-check"></i> Planification atelier multi-ressources
+                        </li>
+                        <li class="cadrage-item"><i class="fas fa-check"></i> Coordination mécanicien / poste / créneau
+                            / pièces</li>
+                    </ul>
+                </div>
+
+                <!-- Block 2: Acteurs système -->
+                <div class="cadrage-block">
+                    <div class="cadrage-header">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="cadrage-block-title">Acteurs système</span>
+                    </div>
+                    <ul class="cadrage-list">
+                        <li class="cadrage-item"><i class="fas fa-user-tie"></i> <strong>Client</strong> demande et
+                            suivi</li>
+                        <li class="cadrage-item"><i class="fas fa-headset"></i> <strong>Réceptionniste</strong>
+                            planification</li>
+                        <li class="cadrage-item"><i class="fas fa-wrench"></i> <strong>Mécanicien</strong> exécution
+                        </li>
+                        <li class="cadrage-item"><i class="fas fa-chart-line"></i> <strong>Manager</strong> supervision
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Block 3: Complexité réelle -->
+                <div class="cadrage-block">
+                    <div class="cadrage-header enjeu">
+                        <i class="fas fa-project-diagram"></i>
+                        <span class="cadrage-block-title">Complexité réelle</span>
+                    </div>
+                    <ul class="cadrage-list">
+                        <li class="cadrage-item enjeu"><i class="fas fa-random"></i> Multi-ressources et contraintes
+                            simultanées</li>
+                        <li class="cadrage-item enjeu"><i class="fas fa-sync-slash"></i> Absence de synchronisation
+                            temps réel</li>
+                        <li class="cadrage-item enjeu"><i class="fas fa-exclamation-triangle"></i> Risque permanent de
+                            conflit transactionnel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 3: Dysfonctionnement Réel (Analytical) -->
+        <div id="slide-3" class="slide" data-type="analytical-dysfunction">
+            <div class="section-label">ANALYSE TECHNIQUE</div>
+            <h1 class="slide-title">Analyse d'un dysfonctionnement réel</h1>
+
+            <div class="dysfunction-container">
+                <!-- Bloc 1: Situation initiale -->
+                <div class="dysfunction-block">
+                    <div class="dysfunction-block-header">
+                        <i class="fas fa-history"></i>
+                        <span class="dysfunction-block-title">Situation initiale</span>
+                    </div>
+                    <ul class="dysfunction-list">
+                        <li class="dysfunction-item">Planification manuelle</li>
+                        <li class="dysfunction-item">Carnet papier / Excel</li>
+                        <li class="dysfunction-item">Aucune validation système</li>
+                    </ul>
+                </div>
+
+                <div class="dysfunction-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+
+                <!-- Bloc 2: Défaillance système -->
+                <div class="dysfunction-block">
+                    <div class="dysfunction-block-header">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span class="dysfunction-block-title">Défaillance système</span>
+                    </div>
+                    <ul class="dysfunction-list">
+                        <li class="dysfunction-item">Absence de verrouillage de créneau</li>
+                        <li class="dysfunction-item">Pas de synchronisation temps réel</li>
+                        <li class="dysfunction-item">Aucune protection transactionnelle</li>
+                    </ul>
+                </div>
+
+                <div class="dysfunction-arrow"><i class="fas fa-long-arrow-alt-right"></i></div>
+
+                <!-- Bloc 3: Impact métier -->
+                <div class="dysfunction-block impact">
+                    <div class="dysfunction-block-header">
+                        <i class="fas fa-times-circle"></i>
+                        <span class="dysfunction-block-title">Impact métier</span>
+                    </div>
+                    <ul class="dysfunction-list">
+                        <li class="dysfunction-item">Double réservation</li>
+                        <li class="dysfunction-item">Conflit opérationnel</li>
+                        <li class="dysfunction-item">Perte client</li>
+                        <li class="dysfunction-item">Perte revenus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="synthesis-line">
+                Cause racine : Absence de contrôle transactionnel et de centralisation des données.
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 4: Analyse Structurée des Défaillances (Analyse du Cadrage) -->
+        <div id="slide-4" class="slide" data-type="analysis-table">
+            <div class="section-label">ANALYSE COMPARATIVE</div>
+            <h1 class="slide-title">Analyse structurée des défaillances identifiées</h1>
+
+            <div class="analysis-table-container">
+                <table class="analysis-table">
+                    <thead>
+                        <tr>
+                            <th class="cat-col">Catégorie</th>
+                            <th class="prob-col">Problème</th>
+                            <th class="impact-col">Impact opérationnel</th>
+                            <th class="status-col">Traité par la solution ?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="cat-col">Organisation</td>
+                            <td class="prob-col">Planification manuelle</td>
+                            <td class="impact-col">Risque de conflit et inefficacité</td>
+                            <td class="status-col"><span class="status-badge status-yes">Oui</span></td>
+                        </tr>
+                        <tr>
+                            <td class="cat-col">Système</td>
+                            <td class="prob-col">Absence de verrouillage des créneaux</td>
+                            <td class="impact-col">Doubles réservations</td>
+                            <td class="status-col"><span class="status-badge status-yes">Oui</span></td>
+                        </tr>
+                        <tr>
+                            <td class="cat-col">Donnée</td>
+                            <td class="prob-col">Absence d’indicateurs temps réel</td>
+                            <td class="impact-col">Décisions intuitives</td>
+                            <td class="status-col"><span class="status-badge status-yes">Oui</span></td>
+                        </tr>
+                        <tr>
+                            <td class="cat-col">Client</td>
+                            <td class="prob-col">Absence de suivi réparation</td>
+                            <td class="impact-col">Insatisfaction client</td>
+                            <td class="status-col"><span class="status-badge status-yes">Oui</span></td>
+                        </tr>
+                        <tr>
+                            <td class="cat-col">Ressources</td>
+                            <td class="prob-col">Mauvaise allocation compétences</td>
+                            <td class="impact-col">Sous-performance atelier</td>
+                            <td class="status-col"><span class="status-badge status-partial">Partiellement</span></td>
+                        </tr>
+                        <tr>
+                            <td class="cat-col">Alertes</td>
+                            <td class="prob-col">Retards non anticipés</td>
+                            <td class="impact-col">Réclamations clients</td>
+                            <td class="status-col"><span class="status-badge status-yes">Oui</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="out-of-scope-note">
+                    <strong>Problèmes hors périmètre :</strong> gestion commerciale, vente véhicule.
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 5: Problématique Centrale (Statement Academic) -->
+        <div id="slide-5" class="slide" data-type="statement">
+            <div class="section-label">PROBLÉMATIQUE</div>
+            <h1 class="slide-title">Problématique centrale</h1>
+
+            <div class="academic-problem-container">
+                <!-- Bloc 1: Problématique -->
+                <div class="academic-problem-block">
+                    <span class="academic-problem-label">Problématique</span>
+                    <p class="academic-problem-text">
+                        Comment garantir une planification atelier sans conflit dans un environnement multi-ressources
+                        tout en assurant visibilité temps réel et traçabilité ?
+                    </p>
+                </div>
+
+                <!-- Bloc 2: Hypothèse de travail -->
+                <div class="academic-problem-block hypothesis">
+                    <span class="academic-problem-label">Hypothèse de travail</span>
+                    <p class="academic-problem-text">
+                        La centralisation des données et l’automatisation des règles de planification via une extension
+                        AL permettent de réduire les conflits et améliorer l’efficacité opérationnelle.
+                    </p>
+                </div>
+
+                <!-- Bloc 3: Objectifs mesurables -->
+                <div class="academic-problem-block objectives">
+                    <span class="academic-problem-label">Objectifs mesurables</span>
+                    <div class="academic-problem-list">
+                        <div class="academic-problem-item">Réduction des doubles réservations</div>
+                        <div class="academic-problem-item">Diminution des retards</div>
+                        <div class="academic-problem-item">Amélioration taux d’utilisation atelier</div>
+                        <div class="academic-problem-item">Meilleure visibilité managériale</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 6: Objectifs du Projet (Dimensions) -->
+        <div id="slide-6" class="slide" data-type="objectives-3col">
+            <div class="section-label">OBJECTIFS DU PROJET</div>
+            <h1 class="slide-title">Un Alignement Technique et Métier</h1>
+
+            <div class="objectives-grid">
+                <!-- Column 1: Functional -->
+                <div class="objective-col">
+                    <div class="objective-header functional">
+                        <i class="fas fa-check"></i>
+                        <span>FONCTIONNELS</span>
+                    </div>
+                    <ul class="objective-list">
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Réservation 24h/24
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Validation disponibilité temps réel
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Suivi cycle réparation
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Notifications automatiques
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Annulation self-service
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Technical -->
+                <div class="objective-col">
+                    <div class="objective-header technical">
+                        <i class="fas fa-code"></i>
+                        <span>TECHNIQUES</span>
+                    </div>
+                    <ul class="objective-list">
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Extension AL native Business Central
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>API REST sécurisées OAuth 2.0
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Verrouillage transactionnel
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Moteur planification multi-contraintes
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Dashboard Role Center temps réel
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Strategic -->
+                <div class="objective-col">
+                    <div class="objective-header strategic">
+                        <i class="fas fa-rocket"></i>
+                        <span>STRATÉGIQUES</span>
+                    </div>
+                    <ul class="objective-list">
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Transformation data-driven
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Optimisation ressources
+                        </li>
+                        <li class="objective-item">
+                            <div class="objective-bullet"></div>Scalabilité extension BC
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 7: Architecture (Solution) -->
+        <!-- Slide 7: Architecture Hybride (Technical) -->
+        <div id="slide-7" class="slide" data-type="architecture-layers" data-animation="dataFlow">
+            <div class="section-label">LA SOLUTION</div>
+            <h1 class="slide-title">Architecture Hybride Orientée Atelier</h1>
+
+            <div class="architecture-container">
+                <!-- 1️⃣ Layer: Portail Client -->
+                <div class="arch-layer secondary">
+                    <div class="layer-icon-box secondary"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="layer-content">
+                        <div class="layer-title">1️⃣ PORTAIL CLIENT (Next.js / React)</div>
+                        <div class="layer-stack">Mobile-First UI</div>
+                        <div class="layer-features">
+                            <span class="feature-tag">Réservation en ligne</span>
+                            <span class="feature-tag">Suivi réparation temps réel</span>
+                            <span class="feature-tag">Notifications push</span>
+                            <span class="feature-tag">Chatbot conversationnel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-connector"></div>
+
+                <!-- 2️⃣ Layer: API Layer -->
+                <div class="arch-layer accent">
+                    <div class="layer-icon-box accent"><i class="fas fa-link"></i></div>
+                    <div class="layer-content">
+                        <div class="layer-title">2️⃣ API LAYER (BC REST API Pages)</div>
+                        <div class="layer-stack">OAuth 2.0 Sécurisé — Rate Limiting</div>
+                        <div class="layer-features">
+                            <span class="feature-tag">15 endpoints</span>
+                            <span class="feature-tag">Appel API ML externe</span>
+                            <span class="feature-tag">Appel API LLM externe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-connector"></div>
+
+                <!-- 3️⃣ Layer: BC Core + Extension AL -->
+                <div class="arch-layer primary-border">
+                    <div class="layer-icon-box secondary"><i class="fas fa-gears"></i></div>
+                    <div class="layer-content">
+                        <div class="layer-title">3️⃣ BC CORE + EXTENSION AL (Logique native)</div>
+                        <div class="layer-subtitle">Intelligence embarquée (non basée sur modèles)</div>
+                        <div class="layer-features">
+                            <span class="feature-tag">Slot recommendation (AL)</span>
+                            <span class="feature-tag">Anomaly detection (AL)</span>
+                            <span class="feature-tag">Logique multi-contrainte</span>
+                            <span class="feature-tag">Verrouillage atomique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-connector"></div>
+
+                <!-- 4️⃣ Layer: Intelligence Avancée Externe -->
+                <div class="arch-layer-split">
+                    <!-- ML Predictive -->
+                    <div class="arch-sub-layer ml">
+                        <div class="arch-sub-title ml"><i class="fas fa-brain"></i> Machine Learning prédictif</div>
+                        <div class="arch-sub-features">
+                            <div class="arch-sub-feature">Modèle de régression Python</div>
+                            <div class="arch-sub-feature">Entraîné sur données historiques</div>
+                            <div class="arch-sub-feature">Prédiction durée réparation</div>
+                        </div>
+                    </div>
+                    <!-- NLP Conversational -->
+                    <div class="arch-sub-layer nlp">
+                        <div class="arch-sub-title nlp"><i class="fas fa-comment-dots"></i> NLP Conversationnel</div>
+                        <div class="arch-sub-features">
+                            <div class="arch-sub-feature">Modèle LLM pré-entraîné</div>
+                            <div class="arch-sub-feature">Utilisation via API</div>
+                            <div class="arch-sub-feature">Génération réponse chatbot</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 8: Flux Opérationnel (ScenarioAfter) -->
+        <div id="slide-8" class="slide" data-type="scenario-after">
+            <div class="section-label">FLUX OPÉRATIONNEL</div>
+            <h1 class="slide-title">Flux opérationnel et technique</h1>
+
+            <div class="scenario-timeline">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-header"><i class="fas fa-mobile-alt"></i> CLIENT</div>
+                    <div class="step-action">Réservation via portail web ou mobile.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-header"><i class="fas fa-gears"></i> ALGORITHME</div>
+                    <div class="step-action">Calcul des créneaux optimaux selon charge.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-header"><i class="fas fa-check-circle"></i> BC CORE</div>
+                    <div class="step-action">Validation contraintes (mécanicien + machine + créneau).</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-header"><i class="fas fa-lock"></i> SÉCURITÉ</div>
+                    <div class="step-action">Verrouillage transactionnel immédiat du slot.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">5</div>
+                    <div class="step-header"><i class="fas fa-chart-line"></i> MANAGER</div>
+                    <div class="step-action">Visualisation de l'occupation en temps réel.</div>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">6</div>
+                    <div class="step-header"><i class="fas fa-bell"></i> ALERTES</div>
+                    <div class="step-action">Détection automatique d'anomalies et notification.</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+        <!-- Slide 9: Comparaison AVANT / APRÈS (ComparisonTable) -->
+        <div id="slide-9" class="slide" data-type="comparison-table">
+            <div class="section-label">COMPARAISON AVANT / APRÈS</div>
+            <h1 class="slide-title">Analyse Comparative des Performances</h1>
+
+            <div class="kpi-row">
+                <div class="kpi-card down">
+                    <div id="stat-noshow" class="kpi-value">-25%</div>
+                    <div class="kpi-label">No-shows estimés</div>
+                </div>
+                <div class="kpi-card up">
+                    <div id="stat-utilisation" class="kpi-value">+30%</div>
+                    <div class="kpi-label">Utilisation atelier</div>
+                </div>
+                <div class="kpi-card down">
+                    <div id="stat-errors" class="kpi-value">-40%</div>
+                    <div class="kpi-label">Erreurs planification</div>
+                </div>
+                <div class="kpi-card up">
+                    <div id="stat-satisfaction" class="kpi-value">+60%</div>
+                    <div class="kpi-label">Satisfaction client</div>
+                </div>
+            </div>
+
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th class="dimension">DIMENSION</th>
+                        <th class="avant">SITUATION INITIALE</th>
+                        <th class="apres">PROPOSITION SOLUTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="dim-label">Prise RDV</td>
+                        <td><i class="fas fa-phone"></i> Synchrone, dépendante des horaires</td>
+                        <td><i class="fas fa-globe"></i> Asynchrone, 24h/24, confirmation instantanée</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Conflits</td>
+                        <td><i class="fas fa-exclamation-triangle"></i> Risque élevé de double réservation</td>
+                        <td><i class="fas fa-lock"></i> Verrouillage transactionnel natif (BC)</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Visibilité</td>
+                        <td><i class="fas fa-eye-slash"></i> Opacité pour le client et le manager</td>
+                        <td><i class="fas fa-eye"></i> Statut temps réel et Dashboard manager</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Planification</td>
+                        <td><i class="fas fa-user-edit"></i> Manuelle, basée sur l'intuition</td>
+                        <td><i class="fas fa-cogs"></i> Moteur multi-ressources automatisé</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Données</td>
+                        <td><i class="fas fa-file-invoice"></i> Silos isolés (Carnet, Excel)</td>
+                        <td><i class="fas fa-database"></i> Source unique de vérité ERP</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Productivité</td>
+                        <td><i class="fas fa-hourglass-half"></i> Tâches administratives répétitives</td>
+                        <td><i class="fas fa-bolt"></i> Automatisation du cycle de vie RDV</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Expérience client</td>
+                        <td><i class="fas fa-frown"></i> Attente et manque d'information</td>
+                        <td><i class="fas fa-smile"></i> Transparence et notifications proactives</td>
+                    </tr>
+                    <tr>
+                        <td class="dim-label">Scalabilité</td>
+                        <td><i class="fas fa-arrow-up"></i> Rigidité face à la croissance</td>
+                        <td><i class="fas fa-expand"></i> Extension déployable multi-sites</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="disclaimer-text">
+                * Estimation issue de modélisation interne et benchmark sectoriel
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+
+        <!-- Slide 10: Valeur Ajoutée (ValueGrid) -->
+        <div id="slide-10" class="slide" data-type="value-grid">
+            <div class="section-label">VALEUR AJOUTÉE STRATÉGIQUE</div>
+            <h1 class="slide-title">Six Dimensions de Valeur</h1>
+
+            <div class="value-grid">
+                <div class="value-card">
+                    <i class="fas fa-rocket value-icon"></i>
+                    <div class="value-title">Transformation digitale</div>
+                    <div class="value-desc">Passage d'un flux manuel fragmenté à un écosystème numérique intégré.</div>
+                </div>
+                <div class="value-card accent-border">
+                    <i class="fas fa-cog value-icon"></i>
+                    <div class="value-title">Automatisation processus</div>
+                    <div class="value-desc">Suppression des tâches à faible valeur ajoutée via le moteur de
+                        planification AL.</div>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-chart-bar value-icon"></i>
+                    <div class="value-title">Décision par la donnée</div>
+                    <div class="value-desc">Pilotage basé sur des indicateurs de performance en temps réel (Role
+                        Center).</div>
+                </div>
+                <div class="value-card accent-border">
+                    <i class="fas fa-shield-alt value-icon"></i>
+                    <div class="value-title">Réduction erreurs</div>
+                    <div class="value-desc">Élimination des conflits transactionnels par validation technique native.
+                    </div>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-expand value-icon"></i>
+                    <div class="value-title">Scalabilité extension</div>
+                    <div class="value-desc">Architecture modulaire permettant un déploiement multi-sites immédiat.</div>
+                </div>
+                <div class="value-card accent-border">
+                    <i class="fas fa-industry value-icon"></i>
+                    <div class="value-title">Industrialisation Business Central</div>
+                    <div class="value-desc">Standardisation d'une solution verticale prête pour le marché ERP.</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+
+
+        <!-- Slide 11: Conclusion Académique (Conclusion) -->
+        <div id="slide-11" class="slide" data-type="conclusion" data-animation="particleNetwork">
+            <div class="conclusion-container">
+                <div class="section-label">CONCLUSION</div>
+                <h1 class="slide-title">D’un carnet papier à un système intelligent intégré</h1>
+
+                <div class="impact-grid">
+                    <!-- Block 1: Impact Métier -->
+                    <div class="impact-card">
+                        <i class="fas fa-industry"></i>
+                        <div class="impact-title">Impact métier</div>
+                        <div class="impact-text">Centralisation des données et optimisation de la charge atelier via un
+                            moteur de planification déterministe.</div>
+                    </div>
+                    <!-- Block 2: Impact Organisationnel -->
+                    <div class="impact-card">
+                        <i class="fas fa-users"></i>
+                        <div class="impact-title">Impact organisationnel</div>
+                        <div class="impact-text">Autonomisation du client et aide à la décision pour le management grâce
+                            aux indicateurs temps réel.</div>
+                    </div>
+                    <!-- Block 3: Vision Long Terme -->
+                    <div class="impact-card">
+                        <i class="fas fa-rocket"></i>
+                        <div class="impact-title">Vision long terme</div>
+                        <div class="impact-text">Extension standardisée, modulaire et déployable sur tout environnement
+                            Business Central existant.</div>
+                    </div>
+                </div>
+
+                <div class="final-kpi-row">
+                    <div class="final-kpi-item"><span class="down" id="final-stat-noshow">↓25%</span> <span
+                            style="font-size: 14pt; color: var(--muted);">No-shows</span></div>
+                    <div class="final-kpi-item"><span class="up" id="final-stat-utilisation">↑30%</span> <span
+                            style="font-size: 14pt; color: var(--muted);">Utilisation</span></div>
+                    <div class="final-kpi-item"><span class="down" id="final-stat-errors">↓40%</span> <span
+                            style="font-size: 14pt; color: var(--muted);">Erreurs</span></div>
+                    <div class="final-kpi-item"><span class="up" id="final-stat-satisfaction">↑60%</span> <span
+                            style="font-size: 14pt; color: var(--muted);">Satisfaction</span></div>
+                </div>
+
+                <div class="closing-statement">
+                    Une extension. Une centralisation. Une transformation mesurable.
+                </div>
+            </div>
+
+            <div class="footer">
+                bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div id="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">← Précédent</button>
+        <span id="slide-counter" style="color: var(--muted); align-self: center;">1 / 11</span>
+        <button class="nav-btn" onclick="nextSlide()">Suivant →</button>
+    </div>
+
+    <!-- Speaker Notes UI -->
+    <button class="speaker-toggle" onclick="toggleNotes()">
+        <i class="fas fa-sticky-note"></i> Notes
+    </button>
+
+    <div id="speaker-notes-panel">
+        <div class="notes-title">Notes de l'Intervenant</div>
+        <div id="notes-content" class="notes-content">
+            Chargement des notes...
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

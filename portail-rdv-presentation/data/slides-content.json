@@ -1,0 +1,203 @@
+{
+  "slides": [
+    {
+      "id": 1,
+      "type": "cover",
+      "section_label": "PFE · SOUTENANCE 2025",
+      "title": "PORTAIL CLIENTS RDV",
+      "subtitle": "Smart Appointment & Repair Tracking System",
+      "badges": [
+        "Microsoft Business Central",
+        "IA Powered",
+        "Mobile First"
+      ],
+      "footer": "bs-link.ma · clik-decision.com · PFE 2025 · Casablanca, Maroc",
+      "animation": "particle-network",
+      "speaker_notes": "Bonjour à tous. Nous allons vous présenter aujourd'hui notre projet de fin d'études : le Portail Clients RDV. Un système qui transforme la gestion des rendez-vous automobile grâce à Microsoft Business Central et l'intelligence artificielle. Ce projet n'est pas un exercice théorique — c'est une solution déployable, construite sur un ERP réel, pour une industrie réelle. Nous allons vous montrer comment nous avons identifié un problème concret, conçu une solution rigoureuse, et produit un livrable à valeur commerciale immédiate."
+    },
+    {
+      "id": 2,
+      "type": "cadrage",
+      "section_label": "CONTEXTE MÉTIER",
+      "title": "Contexte métier et complexité opérationnelle",
+      "speaker_notes": "Le cadre de ce projet est le service après-vente automobile. C'est un environnement caractérisé par une forte complexité opérationnelle : on ne gère pas juste des rendez-vous, on coordonne des ressources hétérogènes. Un mécanicien, un pont élévateur, un créneau horaire et les pièces nécessaires doivent converger au même moment. Cette complexité est portée par quatre acteurs, mais le défi est systémique : sans synchronisation en temps réel, le risque de conflit transactionnel — comme une double réservation de ressource — est permanent."
+    },
+    {
+      "id": 3,
+      "type": "analytical-dysfunction",
+      "section_label": "ANALYSE TECHNIQUE",
+      "title": "Analyse d'un dysfonctionnement réel",
+      "speaker_notes": "Cette analyse technique décompose un dysfonctionnement réel observé sur le terrain. Nous partons d'une situation initiale où la planification est manuelle, reposant sur des carnets papiers ou des fichiers Excel isolés, sans aucune validation système. La défaillance critique survient au niveau du système : l'absence de verrouillage de créneau et de protection transactionnelle permet des conflits de réservation. L'impact métier est direct : doubles réservations, conflits opérationnels et perte de revenus. La cause racine est double : l'absence de contrôle transactionnel et l'absence de centralisation des données."
+    },
+    {
+      "id": 4,
+      "type": "analysis-table",
+      "section_label": "ANALYSE COMPARATIVE",
+      "title": "Analyse structurée des défaillances identifiées",
+      "speaker_notes": "Cette analyse synthétise les faiblesses structurelles que nous avons relevées. Nous avons classé ces défaillances en six catégories : Organisation, Système, Donnée, Client, Ressources et Alerte. Comme vous pouvez le voir, notre projet traite la quasi-totalité de ces points critiques, notamment le verrouillage des créneaux et le suivi temps réel. Seul le point sur l'allocation des compétences est traité partiellement, car il dépend aussi de facteurs humains externes. Enfin, je tiens à préciser que nous avons volontairement exclu du périmètre la gestion commerciale pure pour nous concentrer sur l'excellence opérationnelle de l'atelier."
+    },
+    {
+      "id": 5,
+      "type": "statement",
+      "section_label": "PROBLÉMATIQUE",
+      "title": "Problématique centrale",
+      "speaker_notes": "Maintenant que le cadre est posé, voici notre problématique centrale. Elle s'articule autour de trois axes : la planification sans conflit, la visibilité temps réel et la traçabilité. Notre hypothèse de travail est que la centralisation des données couplée à une automatisation des règles via une extension AL peut résoudre ces points. Pour valider cette approche, nous nous fixons des objectifs mesurables : réduire les conflits de réservation, minimiser les retards, optimiser le taux d'utilisation et offrir une meilleure visibilité managériale."
+    },
+    {
+      "id": 6,
+      "type": "objectives-3col",
+      "section_label": "OBJECTIFS DU PROJET",
+      "title": "Un Alignement Technique et Métier",
+      "objectives": {
+        "functional": {
+          "label": "Fonctionnels",
+          "color": "secondary",
+          "items": [
+            "Réservation 24h/24",
+            "Validation disponibilité temps réel",
+            "Suivi cycle réparation",
+            "Notifications automatiques",
+            "Annulation self-service"
+          ]
+        },
+        "technical": {
+          "label": "Techniques",
+          "color": "accent",
+          "items": [
+            "Extension AL native Business Central",
+            "API REST sécurisées OAuth 2.0",
+            "Verrouillage transactionnel",
+            "Moteur planification multi-contraintes",
+            "Dashboard Role Center temps réel"
+          ]
+        },
+        "strategic": {
+          "label": "Stratégiques",
+          "color": "white",
+          "items": [
+            "Transformation data-driven",
+            "Optimisation ressources",
+            "Scalabilité extension BC"
+          ]
+        }
+      },
+      "speaker_notes": "Pour répondre à notre problématique, nous avons structuré le projet selon trois dimensions. Sur le plan fonctionnel, nous visons l’autonomie du client et la fluidité opérationnelle. Techniquement, nous nous appuyons sur la robustesse de Microsoft Business Central avec une extension AL native et des API REST sécurisées garantissant l'intégrité transactionnelle. Enfin, stratégiquement, ce projet permet d'engager une transformation data-driven de l'atelier, garantissant une meilleure allocation des ressources et une scalabilité totale."
+    },
+    {
+      "id": 7,
+      "type": "architecture-layers",
+      "section_label": "LA SOLUTION",
+      "title": "Architecture Hybride Orientée Atelier",
+      "speaker_notes": "L'architecture du système est conçue pour séparer strictement les responsabilités et les types d'intelligence. Au sommet, le portail Next.js pour l'expérience client. La couche API assure la sécurité via OAuth 2.0. Le cœur du système est l'extension AL native dans Business Central : c'est ici que réside l'intelligence déterministe. Contrairement à l'IA basée sur des modèles, cette logique métier (AL) garantit par des algorithmes et le verrouillage atomique qu'aucun conflit de ressource ne survient. Enfin, nous externalisons l'intelligence avancée : un modèle de régression Python entraîné pour prédire les durées de réparation (ML supervisé) et une API LLM pour le chatbot conversationnel. Cette approche hybride évite le 'buzzword engineering' en plaçant chaque technologie là où elle est la plus performante."
+    },
+    {
+      "id": 8,
+      "type": "scenario-after",
+      "section_label": "FLUX OPÉRATIONNEL",
+      "title": "Flux opérationnel et technique",
+      "scenario": {
+        "steps": [
+          {
+            "actor": "Client",
+            "action": "Réservation via portail web ou mobile.",
+            "icon": "FaMobile"
+          },
+          {
+            "actor": "Algorithme",
+            "action": "Calcul des créneaux optimaux selon charge.",
+            "icon": "FaGears"
+          },
+          {
+            "actor": "BC Core",
+            "action": "Validation contraintes (mécanicien + machine + créneau).",
+            "icon": "FaCheckCircle"
+          },
+          {
+            "actor": "Sécurité",
+            "action": "Verrouillage transactionnel immédiat du slot.",
+            "icon": "FaLock"
+          },
+          {
+            "actor": "Manager",
+            "action": "Visualisation de l'occupation en temps réel.",
+            "icon": "FaChartLine"
+          },
+          {
+            "actor": "Alertes",
+            "action": "Détection automatique d'anomalies et notification.",
+            "icon": "FaBell"
+          }
+        ]
+      },
+      "speaker_notes": "Ce flux séquentiel illustre la robustesse technique de notre solution. Tout commence par l'autonomie du client sur le portail. Immédiatement, nos algorithmes calculent les créneaux optimaux, non pas par simple recherche, mais par une analyse de charge multicritère. Ces créneaux sont ensuite validés par le cœur du système BC qui vérifie la disponibilité simultanée de la triade mécanicien/machine/temps. Étape cruciale : le verrouillage transactionnel empêche tout conflit d'accès concurrent. En bout de chaîne, le manager dispose d'une vision parfaite de l'atelier, tandis que nos agents d'alerte surveillent les anomalies pour une réactivité totale. C'est un cycle complet, automatisé et sécurisé."
+    },
+    {
+      "id": 9,
+      "type": "comparison-table",
+      "section_label": "COMPARAISON AVANT / APRÈS",
+      "title": "Analyse Comparative des Performances",
+      "speaker_notes": "Cette analyse comparative démontre l'impact structurel de la solution. Au-delà du confort d'utilisation, nous passons d'une gestion réactive et incertaine à un pilotage proactif et déterministe. Les indicateurs présentés, bien que prédictifs, s'appuient sur une modélisation rigoureuse de nos processus et sur les benchmarks sectoriels de digitalisation des garages. La réduction de 40% des erreurs de planification et le gain de 30% d'utilisation d'atelier ne sont pas de simples chiffres, mais le résultat direct de l'élimination des silos de données et de l'automatisation de la validation multi-ressources."
+    },
+    {
+      "id": 10,
+      "type": "value-grid",
+      "section_label": "VALEUR AJOUTÉE STRATÉGIQUE",
+      "title": "Six Dimensions de Valeur",
+      "values": [
+        {
+          "icon": "FaRocket",
+          "title": "Transformation digitale",
+          "description": "Passage d'un flux manuel fragmenté à un écosystème numérique intégré."
+        },
+        {
+          "icon": "FaCog",
+          "title": "Automatisation processus",
+          "description": "Suppression des tâches à faible valeur ajoutée via le moteur de planification AL."
+        },
+        {
+          "icon": "FaChartBar",
+          "title": "Décision par la donnée",
+          "description": "Pilotage basé sur des indicateurs de performance en temps réel (Role Center)."
+        },
+        {
+          "icon": "FaShieldAlt",
+          "title": "Réduction erreurs",
+          "description": "Élimination des conflits transactionnels par validation technique native."
+        },
+        {
+          "icon": "FaExpand",
+          "title": "Scalabilité extension",
+          "description": "Architecture modulaire permettant un déploiement multi-sites immédiat."
+        },
+        {
+          "icon": "FaIndustry",
+          "title": "Industrialisation Business Central",
+          "description": "Standardisation d'une solution verticale prête pour le marché ERP."
+        }
+      ],
+      "speaker_notes": "La valeur ajoutée de ce projet s’articule autour de six dimensions stratégiques. Nous ne parlons pas seulement d’un portail web, mais d’une véritable transformation digitale du flux atelier. L’automatisation et la réduction des erreurs via le verrouillage transactionnel sécurisent l’exploitation. Enfin, la nature même de l’extension AL permet une scalabilité et une industrialisation immédiates sur l’écosystème Microsoft Business Central, transformant ce PFE en une solution logicielle standardisée."
+    },
+    {
+      "id": 11,
+      "type": "conclusion",
+      "section_label": "CONCLUSION",
+      "title": "D’un carnet papier à un système intelligent intégré",
+      "messages": [
+        {
+          "title": "Impact métier",
+          "text": "Centralisation des données et optimisation de la charge atelier via un moteur de planification déterministe."
+        },
+        {
+          "title": "Impact organisationnel",
+          "text": "Autonomisation du client et aide à la décision pour le management grâce aux indicateurs temps réel."
+        },
+        {
+          "title": "Vision long terme",
+          "text": "Extension standardisée, modulaire et déployable sur tout environnement Business Central existant."
+        }
+      ],
+      "closing": "Une extension. Une centralisation. Une transformation mesurable.",
+      "speaker_notes": "En conclusion, ce projet marque le passage d'une gestion artisanale à une exploitation industrielle pilotée par la donnée. Nous avons démontré qu'un portail client couplé à la puissance de Business Central permet de sécuriser les revenus, d'optimiser l'outil de travail et d'offrir une expérience client aux standards actuels. Au-delà de ce PFE, la nature modulaire de notre extension AL ouvre la voie à un déploiement massif sur tout le parc installé Microsoft. Merci de votre attention, nous sommes à présent ouverts à vos questions."
+    }
+  ]
+}

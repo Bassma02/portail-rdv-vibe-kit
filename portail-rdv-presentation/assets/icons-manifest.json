@@ -1,0 +1,67 @@
+{
+  "library": "react-icons/fa",
+  "cdn_fallback": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+  "icons_used": {
+    "actors": {
+      "client": "FaUser / fa-user",
+      "receptionist": "FaHeadset / fa-headset",
+      "mechanic": "FaWrench / fa-wrench",
+      "manager": "FaChartLine / fa-chart-line"
+    },
+    "problems": {
+      "phone": "FaPhoneSlash / fa-phone-slash",
+      "calendar": "FaCalendarTimes / fa-calendar-times",
+      "eye": "FaEyeSlash / fa-eye-slash",
+      "resources": "FaRandom / fa-random",
+      "analytics": "FaChartBar / fa-chart-bar",
+      "alert": "FaExclamationTriangle / fa-exclamation-triangle"
+    },
+    "solution": {
+      "portal": "FaGlobe / fa-globe",
+      "api": "FaPlug / fa-plug",
+      "bc": "FaDatabase / fa-database",
+      "ai": "FaBrain / fa-brain",
+      "lock": "FaLock / fa-lock",
+      "check": "FaCheckCircle / fa-check-circle"
+    },
+    "value": {
+      "rocket": "FaRocket / fa-rocket",
+      "cog": "FaCog / fa-cog",
+      "shield": "FaShieldAlt / fa-shield-alt",
+      "expand": "FaExpand / fa-expand",
+      "store": "FaStore / fa-store",
+      "chart": "FaChartBar / fa-chart-bar"
+    },
+    "tech": {
+      "code": "FaCode / fa-code",
+      "table": "FaTable / fa-table",
+      "cogs": "FaCogs / fa-cogs",
+      "plug": "FaPlug / fa-plug",
+      "tachometer": "FaTachometerAlt / fa-tachometer-alt",
+      "brain": "FaBrain / fa-brain"
+    },
+    "kpis": {
+      "down": "FaArrowDown / fa-arrow-down",
+      "up": "FaArrowUp / fa-arrow-up",
+      "car": "FaCar / fa-car",
+      "mobile": "FaMobile / fa-mobile",
+      "money": "FaMoneyBill / fa-money-bill"
+    }
+  },
+  "icon_style": {
+    "in_circle": {
+      "circle_size": "48px",
+      "icon_size": "22px",
+      "circle_bg": "rgba(26, 158, 124, 0.15)",
+      "border": "1px solid rgba(26, 158, 124, 0.4)"
+    },
+    "large": {
+      "size": "36px",
+      "color": "var(--secondary)"
+    },
+    "small": {
+      "size": "18px",
+      "color": "var(--muted)"
+    }
+  }
+}
